@@ -77,7 +77,7 @@ class INonExternalizableReplacementFactory(interface.Interface):
     some object cannot be externalized.
     """
 
-    def __call__(obj): # pylint:disable=signature-differs
+    def __call__(obj): # pylint:disable=signature-differs,arguments-differ
         """
         :return: An externalized object to replace the given object. Possibly the
                 given object itself if some higher level will handle it.

@@ -291,7 +291,7 @@ def _to_external_object_state(obj, state, top_level=False):
                 result = obj.toExternalList()
             elif isinstance(obj, MAPPING_TYPES):
                 result = _externalize_mapping(obj, state)
-            elif isinstance(obj, SEQUENCE_TYPES) or IFiniteSequence.providedBy(obj):
+            elif isinstance(obj, SEQUENCE_TYPES) or IFiniteSequence.providedBy(obj):# pylint:disable=no-value-for-parameter
                 result = _externalize_sequence(obj, state)
             else:
                 # Otherwise, we probably won't be able to JSON-ify it.
