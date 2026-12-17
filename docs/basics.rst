@@ -65,14 +65,14 @@ Installation
 
 This package is installed from PyPI::
 
-  pip install nti.externalization[orjson,zodb]
+  pip install nti.externalization[meteorjson,zodb]
 
 It has some extras:
 
-orjson
+meteorjson
    Highly recommended for a faster dumping and loading experience. As
-   of at least orjson 3.11.9, however, this is incompatible with
-   free-threaded Python.
+   This installs ``meteorjson``, a drop-in fork of orjson. (The old
+   ``orjson`` extra name is still accepted as an alias.)
 zodb
    Optional; provides support for BTrees, persistent objects, intids, and
    container proxies.

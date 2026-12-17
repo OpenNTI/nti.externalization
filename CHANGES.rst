@@ -6,7 +6,9 @@
 3.3.2 (unreleased)
 ==================
 
-- Nothing changed yet.
+- Switch from ``orjson`` to its drop-in fork ``meteorjson``. The
+  ``meteorjson`` extra is preferred; the ``orjson`` extra remains as an
+  alias that installs ``meteorjson``.
 
 
 3.3.1 (2026-07-22)

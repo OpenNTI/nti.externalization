@@ -213,9 +213,13 @@ setup(
         'benchmarks': [
             'pyperf',
         ],
+        'meteorjson': [
+            'meteorjson >= 3.13, < 4',
+        ],
+        # Backwards-compatible alias for the old extra name.
         'orjson': [
-            'orjson >= 3.11.9',
-        ]
+            'meteorjson >= 3.13, < 4',
+        ],
     },
     entry_points=entry_points,
     python_requires=">=3.11",

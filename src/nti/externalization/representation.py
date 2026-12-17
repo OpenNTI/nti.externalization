@@ -21,7 +21,7 @@ except ModuleNotFoundError:
 else:
     from ZODB.POSException import POSError # type:ignore[no-redef]
 try:
-    import orjson
+    import meteorjson
     _HAS_ORJSON = True
 except ModuleNotFoundError:
     import json
@@ -111,7 +111,7 @@ def to_json_representation_fast(obj) -> bytes:
 
     Note that this bypasses utility lookup and directly
     uses :class:`JsonRepresenter`. It is also only
-    fastest when using orjson.
+    fastest when using meteorjson.
 
     .. versionadded:: 3.0.0
     .. versionchanged:: 3.1.0
@@ -159,7 +159,7 @@ def _second_pass_to_external_object(obj):
 @interface.implementer(IExternalObjectIO)
 class OrJsonRepresenter:
     """
-    Default IO object using ``orjson`` for JSON input/output.
+    Default IO object using ``meteorjson`` for JSON input/output.
     """
 
     @staticmethod
@@ -178,15 +178,15 @@ class OrJsonRepresenter:
            Added the *sort_keys* parameter, defaulting to false for speed.
            Added the *as_str* parameter, defaulting to true for backwards compatibility.
            If set to false, then a bytes object will be returned (and written to any
-           *fp*). Bytes is orjson's native output format, meaning no encoding/decoding is
+           *fp*). Bytes is meteorjson's native output format, meaning no encoding/decoding is
            required when this is false.
 
 
            Other keyword arguments are ignored.
 
         """
-        result = orjson.dumps(obj,
-                              option=orjson.OPT_SORT_KEYS if sort_keys else 0,
+        result = meteorjson.dumps(obj,
+                              option=meteorjson.OPT_SORT_KEYS if sort_keys else 0,
                               default=_second_pass_to_external_object)
         if as_str:
             result = result.decode('utf-8') # type:ignore[assignment]
@@ -195,7 +195,7 @@ class OrJsonRepresenter:
         return result
 
     def load(self, stream):
-        return orjson.loads(stream)
+        return meteorjson.loads(stream)
 
 
 @interface.named(EXT_REPR_JSON)
