@@ -833,9 +833,9 @@ class TestToExternalObject(ExternalizationLayerTest):
         # Make sure that we properly handle recursive calls on a
         # field we want to pre-convert to a str, creator.
         try:
-            __import__('orjson')
+            __import__('meteorjson')
         except ModuleNotFoundError:
-            self.skipTest('Requires orjson')
+            self.skipTest('Requires meteorjson')
 
         class O(object):
             def __init__(self):
