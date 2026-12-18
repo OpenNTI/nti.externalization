@@ -3,7 +3,7 @@
 =========
 
 
-3.3.2 (unreleased)
+3.4.0 (2026-12-18)
 ==================
 
 - Switch from ``orjson`` to its drop-in fork ``meteorjson``. The
